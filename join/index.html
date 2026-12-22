@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>You're invited to allin</title>
+<meta property="og:title" content="You're invited to allin">
+<meta property="og:description" content="Go to the gym with your friends, prove it with a photo, and put something on the line.">
+<style>
+:root { color-scheme: light dark; --bg:#fff; --ink:#09090b; --muted:#71717a; --raised:#f4f4f5; --accent:#e5431f }
+@media (prefers-color-scheme: dark) { :root { --bg:#09090b; --ink:#fafafa; --muted:#a1a1aa; --raised:#27272a; --accent:#ff5a36 } }
+* { box-sizing: border-box }
+body { margin:0; min-height:100dvh; display:flex; flex-direction:column; justify-content:center; background:var(--bg); color:var(--ink); font:17px/1.5 -apple-system, system-ui, sans-serif }
+main { width:100%; max-width:400px; margin:0 auto; padding:32px 24px }
+svg { height:56px; width:auto; display:block; margin-bottom:40px }
+h1 { font-size:42px; line-height:1.05; letter-spacing:-1.4px; margin:0 0 24px }
+ol { margin:0 0 28px; padding-left:22px }
+li { margin-bottom:8px }
+a.button { display:block; padding:16px; border-radius:99px; background:var(--ink); color:var(--bg); text-align:center; text-decoration:none; font-weight:600 }
+.code { margin-top:28px; color:var(--muted); font-size:14px }
+.code b { font-family:ui-monospace, monospace; user-select:all; -webkit-user-select:all }
+[hidden] { display:none !important }
+</style>
+</head>
+<body>
+<main>
+<svg viewBox="0 0 863 381" role="img" aria-label="allin"><g transform="translate(28,30)" fill="none" stroke="currentColor" stroke-width="56" stroke-linecap="round" stroke-linejoin="round"><circle cx="115" cy="215" r="87"/><path d="M202 128V302M304 28V302M406 28V302M508 128V302M610 302V215A87 87 0 0 1 784 215V302"/><circle cx="508" cy="28" r="34.72" fill="var(--accent)" stroke="none"/></g></svg>
+<h1>You're invited.</h1>
+<ol>
+<li id="get">Get allin on your iPhone. Ask your friend for the TestFlight invitation.</li>
+<li>Come back and tap the invite link again.</li>
+</ol>
+<a class="button" id="install" hidden>Get allin</a>
+<p class="code" id="code" hidden>Or type this code in the app: <b></b></p>
+</main>
+<script>
+// The public TestFlight link, like https://testflight.apple.com/join/XXXXXXXX. Empty: no button.
+const testFlight = "";
+if (testFlight) {
+  document.getElementById("install").href = testFlight;
+  document.getElementById("install").hidden = false;
+  document.getElementById("get").textContent = "Install allin on your iPhone with TestFlight.";
+}
+function showCode() {
+  const code = location.hash.slice(1).toUpperCase();
+  const valid = /^[A-Z0-9]{8}$/.test(code);
+  document.querySelector("#code b").textContent = valid ? code : "";
+  document.getElementById("code").hidden = !valid;
+}
+addEventListener("hashchange", showCode);
+showCode();
+</script>
+</body>
+</html>
